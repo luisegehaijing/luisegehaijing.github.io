@@ -6,45 +6,54 @@
   <title>Luise Ge</title>
   <link rel="icon" type="image/png" href="media/color_headshot_favicon.png">
   <style>
-    /* Color scheme stolen from Sergey Karayev */
-    a { color: #1772d0; text-decoration: none; }
-    a:focus, a:hover { color: #f09228; text-decoration: none; }
+    /* Palette: black text, one blue for links, one red for hover + awards, light gray for rules */
+    :root {
+      --text: #000;
+      --accent: #1772d0;
+      --highlight: #d62828;
+      --rule: #ccc;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:focus, a:hover { color: var(--highlight); text-decoration: none; }
     body, td, th, tr, p, a, li, div {
       font-family: 'Lato', Verdana, Helvetica, sans-serif;
       font-size: 13px;
     }
-    body { margin: 0; color: #000; }
+    body { margin: 0; color: var(--text); }
     .container { max-width: 900px; margin: 0 auto; padding: 20px; }
 
     .intro { display: flex; gap: 20px; align-items: center; }
     .intro-text { flex: 1; }
     .intro img { width: 220px; height: auto; }
     .name { font-size: 16px; margin-right: 8px; }
-    .nav a + a::before { content: "/"; color: #000; margin: 0 6px; }
+    .nav a + a::before { content: "/"; color: var(--text); margin: 0 6px; }
 
-    h2 { font-size: 16px; font-weight: normal; margin: 30px 0 4px; }
+    /* Section headings: "Research", "Publications", "Ongoing Projects" and "Misc" share one style */
+    h2, h3 { font-size: 16px; font-weight: normal; }
+    h2 { margin: 30px 0 4px; }
+    h3 { margin: 18px 0 10px; }
+    /* Each research topic sits in its own box */
+    .topic { border: 1px solid var(--rule); padding: 4px 20px 8px; margin: 16px 0; }
+    .topic h3 { margin-top: 14px; }
     .note { margin: 0 0 6px; }
+    .theme-intro { margin: 0 0 12px; line-height: 1.5; max-width: 760px; }
 
     .pubs { list-style: none; margin: 0; padding: 0; }
     .pub { margin: 0 0 12px; line-height: 1.5; display: flex; }
-    .pub-num { width: 36px; flex-shrink: 0; font-weight: 700; color: #003366; }
     .pub-body { flex: 1; }
-    h3 { font-size: 13px; font-weight: 700; margin: 18px 0 10px; }
-    .pub-title { font-weight: 700; color: #003366; }
+    .pub-title { font-weight: 700; }
     .me { font-weight: 700; }
-    .pub-venue { font-style: italic; color: #4B0082; }
-    .pub-venue a { color: #4B0082; }
-    .pub-venue a:hover { color: #f09228; }
+    .pub-venue { font-style: italic; }
     .rq { margin-bottom: 1px; }
-    .rq b { color: #003366; }
     .misc p { margin: 0 0 10px; line-height: 1.5; }
     .misc ol { margin: 0 0 10px; padding-left: 20px; }
     .misc li { margin: 0 0 10px; line-height: 1.5; }
     .with-logo { display: flex; gap: 20px; align-items: center; }
     .with-logo > div { flex: 1; }
     .synchria-logo { height: 138px; display: block; image-rendering: pixelated; }
-    .abstract { margin: 6px 0 0 16px; padding-left: 10px; border-left: 2px solid #ccc; font-style: italic; }
-    .award { color: #d62828; font-weight: 700; font-style: normal; }
+    .abstract { margin: 6px 0 0 16px; padding-left: 10px; border-left: 2px solid var(--rule); font-style: italic; }
+    .award { color: var(--highlight); font-weight: 700; font-style: normal; }
 
     footer { text-align: right; margin-top: 30px; }
     footer, footer a { font-size: 12px; }
@@ -61,13 +70,13 @@
   <section class="intro">
     <div class="intro-text">
       <p class="nav"><span class="name">Luise Ge</span>
-        <a href="mailto:g.luise@wustl.edu">Email</a><a href="CV.pdf">CV</a>
-        <!-- <a href="https://scholar.google.com/citations?user=Q_86mnMAAAAJ&hl=en&oi=ao">Google Scholar</a> -->
+        <a href="mailto:g.luise@wustl.edu">Email</a><a href="CV.pdf">CV</a><a href="https://scholar.google.com/citations?user=Q_86mnMAAAAJ&amp;hl=en">Google Scholar</a>
       </p>
       <p>
         I am a Computer Science PhD candidate at Washington University in St. Louis, coadvised by
         Prof. <a href="https://vorobeychik.com">Yevgeniy Vorobeychik</a> and Prof. <a href="https://gregorykehne.com">Gregory Kehne</a>.
-        My current research interests cover the foundations of AI (e.g., integrating learning and reasoning, and automated discovery) and collective decision making (e.g., AI alignment, and computational social choice).
+        My research lies at the intersection of AI and economics, focusing on computational social choice, preference elicitation, and pluralistic alignment.
+        Broadly, I am interested in designing AI systems, mechanisms and institutions for the societal good.
       </p>
       <p>
         I started out as a cognitive science student at the University of Edinburgh, with the passion to
@@ -89,14 +98,14 @@
 
   <!-- ================= Research ================= -->
   <h2>Research</h2>
-  <p class="note">C = conference, W = workshop, T = thesis. (α-β) denotes alphabetical author order.</p>
+  <p class="note">(α-β) denotes alphabetical author order.</p>
 
-  <h3>Publications</h3>
-
+  <section class="topic">
+  <h3>Linear Social Choice</h3>
+  <p class="theme-intro">Classical social choice places few assumptions on how voters value alternatives. Motivated by reward modeling in RLHF, we study a linear model: each voter has a preference vector, each alternative has a feature vector, and utility is their inner product. Within it, I ask how much welfare is lost when voters only report rankings, and how few questions per voter suffice to learn the preferences of a whole population.</p>
   <ul class="pubs">
 
     <li class="pub">
-      <div class="pub-num">C9</div>
       <div class="pub-body">
       <div class="rq"><b>Q:</b> If each voter answers only one or two comparison questions, can we still learn enough about the whole population to make good collective decisions?</div>
       <div class="pub-title">Linear Social Choice with Few Queries: A Moment-Based Approach</div>
@@ -118,43 +127,102 @@
     </li>
 
     <li class="pub">
-      <div class="pub-num">C8</div>
       <div class="pub-body">
-      <div class="rq"><b>Q:</b> Instead of learning a full model, can we learn from partially observed data just what a given query needs, and still perform lifted reasoning efficiently?</div>
-      <div class="pub-title">Query-Driven Learning for Lifted Reasoning</div>
+      <div class="rq"><b>Q:</b> When voters and candidates are described by features, how much welfare do we lose by choosing a winner from rankings alone, and how can we lose as little as possible?</div>
+      <div class="pub-title">Optimized Distortion in Linear Social Choice</div>
       <div class="pub-authors">
-        (α-β)
         <span class="me">Luise Ge</span>,
-        <a href="https://www.cse.wustl.edu/~bjuba/">Brendan Juba</a>
+        <a href="https://gregorykehne.com">Gregory Kehne</a>,
+        <a href="https://vorobeychik.com">Yevgeniy Vorobeychik</a>
       </div>
-      <div class="pub-venue">IJCLR 2026 <span class="also">(International Joint Conference on Learning &amp; Reasoning)</span></div>
+      <div class="pub-venue">AAAI 2026 <span class="award">Oral</span></div>
       <div class="pub-links">
-        [<a href="projects/007_slides.pdf">Slides</a>]
+        [<a href="https://arxiv.org/pdf/2510.20020">arXiv</a>] [<a href="projects/003_slides.pdf">Slides</a>]
       </div>
       </div>
     </li>
 
     <li class="pub">
-      <div class="pub-num">C7</div>
       <div class="pub-body">
-      <div class="rq"><b>Q:</b> Can we efficiently perform lifted inference under uncertainty, reasoning about many objects at once, from incomplete knowledge and partially observed data, without ever building an explicit model?</div>
-      <div class="pub-title">Implicit Learning for Reasoning in First-Order Probabilistic Logic</div>
+      <div class="rq"><b>Q:</b> When can we learn a person's preferences from pairwise comparisons, either to predict their choices or recover their true utilities, and how much does choosing the questions help?</div>
+      <div class="pub-title">Learning Linear Utility Functions From Pairwise Comparison Queries</div>
       <div class="pub-authors">
-        (α-β)
         <span class="me">Luise Ge</span>,
         <a href="https://www.cse.wustl.edu/~bjuba/">Brendan Juba</a>,
-        <a href="https://sites.wustl.edu/krisnilsson/">Kris Nilsson</a>,
-        Alison Shao
+        <a href="https://vorobeychik.com">Yevgeniy Vorobeychik</a>
       </div>
-      <div class="pub-venue">UAI 2026</div>
+      <div class="pub-venue">AAMAS 2024 Workshop / ADT 2024 (Abstract)</div>
       <div class="pub-links">
-        [<a href="https://proceedings.mlr.press/v337/ge26a.html">Paper</a>] [<a href="https://arxiv.org/pdf/2602.14890">arXiv</a>]
+        [<a href="https://arxiv.org/pdf/2405.02612">arXiv</a>] [<a href="projects/001_slides.pdf">Slides</a>]
+      </div>
+      </div>
+    </li>
+
+  </ul>
+  </section>
+
+  <section class="topic">
+  <h3>Pluralistic AI Alignment</h3>
+  <p class="theme-intro">AI systems now serve billions of people with different values. I study whether standard alignment methods respect basic principles of collective decision making, and how to align AI systems in more than one way.</p>
+  <ul class="pubs">
+
+    <li class="pub">
+      <div class="pub-body">
+      <div class="rq"><b>Q:</b> When we learn one reward model from many people's feedback, does the standard approach respect basic principles of collective decision making, and if not, what does?</div>
+      <div class="pub-title">Axioms for AI Alignment from Human Feedback</div>
+      <div class="pub-authors">
+        (α-β)
+        <span class="me">Luise Ge</span>,
+        <a href="https://daniel-halpern.com">Daniel Halpern</a>,
+        <a href="https://evi-micha.github.io">Evi Micha</a>,
+        <a href="https://procaccia.info/">Ariel D. Procaccia</a>,
+        <a href="https://itai-shapira.com">Itai Shapira</a>,
+        <a href="https://vorobeychik.com">Yevgeniy Vorobeychik</a>,
+        <a href="https://junlinwu.com">Junlin Wu</a>
+      </div>
+      <div class="pub-venue">NeurIPS 2024 <span class="award">Spotlight</span></div>
+      <div class="pub-links">
+        [<a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/9328208f88ec69420031647e6ff97727-Paper-Conference.pdf">PDF</a>]
       </div>
       </div>
     </li>
 
     <li class="pub">
-      <div class="pub-num">C6</div>
+      <div class="pub-body">
+        <div class="rq"><b>Q:</b> Can AI post-training optimize an explicit notion of social welfare across diverse users, utilitarian or beyond, without needing more preference data?</div>
+        <div class="pub-title">Utilitarian or Beyond? Welfare Modeling for Pluralistic Alignment Need Not Cost More Data</div>
+        <div class="pub-authors">
+          <span class="me">Luise Ge</span>,
+          <a href="https://gregorykehne.com">Gregory Kehne</a>,
+          <a href="https://vorobeychik.com">Yevgeniy Vorobeychik</a>
+        </div>
+        <div class="pub-venue">Under review</div>
+      </div>
+    </li>
+
+    <li class="pub">
+      <div class="pub-body">
+        <div class="rq"><b>Q:</b> How can the theory and practice of pluralistic alignment inform each other?</div>
+        <div class="pub-title">Pluralistic Alignment in Theory and Practice: A Survey</div>
+        <div class="pub-authors">
+          with
+          <a href="https://elinorp-d.github.io/">Elinor Poole-Dayan</a>,
+          <a href="https://itai-shapira.com">Itai Shapira</a>,
+          <a href="https://vorobeychik.com">Yevgeniy Vorobeychik</a>
+        </div>
+        <div class="pub-venue">Under review</div>
+      </div>
+    </li>
+
+  </ul>
+  </section>
+
+  <section class="topic">
+  <h3>Learning from Heterogeneous Populations</h3>
+  <p class="theme-intro">A single model cannot satisfy everyone, yet training one model per user is too costly. Using (&epsilon;, &delta;)-coverage, which guarantees near-optimal performance for all but a small fraction of users, I study small committees of policies in reinforcement learning and personalization in federated learning.</p>
+  <ul class="pubs">
+
+    <li class="pub">
       <div class="pub-body">
       <div class="rq"><b>Q:</b> In federated learning, when clients use different models and have different data, how can they still benefit from each other while sharing only their predictions?</div>
       <div class="pub-title">COSMOS: Model-Agnostic Personalized Federated Learning with Clustered Server Models and Pseudo-Label-Only Communication</div>
@@ -165,7 +233,7 @@
         <a href="https://cybersecurity.seas.wustl.edu">Ning Zhang</a>,
         <a href="https://vorobeychik.com">Yevgeniy Vorobeychik</a>
       </div>
-      <div class="pub-venue">ECML PKDD 2026 <span class="award">✦ Best Research Paper Nominee ✦</span></div>
+      <div class="pub-venue">ECML PKDD 2026 <span class="award">Best Research Paper Nominee</span></div>
       <div class="pub-links">
         [<a href="https://arxiv.org/pdf/2605.11165">arXiv</a>] [<a href="projects/006_slides.pdf">Slides</a>]
       </div>
@@ -173,59 +241,6 @@
     </li>
 
     <li class="pub">
-      <div class="pub-num">C5</div>
-      <div class="pub-body">
-      <div class="rq"><b>Q:</b> When LLMs make decisions under risk, do they act like rational agents or like humans, and why do reasoning and conversational models behave so differently?</div>
-      <div class="pub-title">Mind the (DH) Gap! A Contrast in Risky Choices Between Reasoning and Conversational LLMs</div>
-      <div class="pub-authors">
-        <span class="me">Luise Ge</span>,
-        Yongyan Zhang,
-        <a href="https://vorobeychik.com">Yevgeniy Vorobeychik</a>
-      </div>
-      <div class="pub-venue">ACL 2026 <span class="award">✦ Outstanding Paper Award ✦</span></div>
-      <div class="pub-links">
-        [<a href="https://arxiv.org/pdf/2602.15173">arXiv</a>] [<a href="projects/004_slides.pdf">Slides</a>]
-      </div>
-      </div>
-    </li>
-
-    <li class="pub">
-      <div class="pub-num">C4</div>
-      <div class="pub-body">
-      <div class="rq"><b>Q:</b> When voters and candidates are described by features, how much welfare do we lose by choosing a winner from rankings alone, and how can we lose as little as possible?</div>
-      <div class="pub-title">Optimized Distortion in Linear Social Choice</div>
-      <div class="pub-authors">
-        <span class="me">Luise Ge</span>,
-        <a href="https://gregorykehne.com">Gregory Kehne</a>,
-        <a href="https://vorobeychik.com">Yevgeniy Vorobeychik</a>
-      </div>
-      <div class="pub-venue">AAAI 2026 <span class="award">✦ Oral ✦</span></div>
-      <div class="pub-links">
-        [<a href="https://arxiv.org/pdf/2510.20020">arXiv</a>] [<a href="projects/003_slides.pdf">Slides</a>]
-      </div>
-      </div>
-    </li>
-
-    <li class="pub">
-      <div class="pub-num">C3</div>
-      <div class="pub-body">
-      <div class="rq"><b>Q:</b> Can we reason efficiently under uncertainty about objects and their relations, even when we don't know how many objects there are, or there are infinitely many?</div>
-      <div class="pub-title">Polynomial-Time Relational Probabilistic Inference in Open Universes</div>
-      <div class="pub-authors">
-        (α-β)
-        <span class="me">Luise Ge</span>,
-        <a href="https://www.cse.wustl.edu/~bjuba/">Brendan Juba</a>,
-        <a href="https://sites.wustl.edu/krisnilsson/">Kris Nilsson</a>
-      </div>
-      <div class="pub-venue">IJCAI 2025</div>
-      <div class="pub-links">
-        [<a href="https://arxiv.org/pdf/2505.04115">arXiv</a>]
-      </div>
-      </div>
-    </li>
-
-    <li class="pub">
-      <div class="pub-num">C2</div>
       <div class="pub-body">
       <div class="rq"><b>Q:</b> When tasks are too diverse for a single policy, can a small committee of policies ensure that most tasks, even unseen ones, have a near-optimal option?</div>
       <div class="pub-title">Learning Policy Committees for Effective Personalization in MDPs with Diverse Tasks</div>
@@ -245,75 +260,104 @@
     </li>
 
     <li class="pub">
-      <div class="pub-num">C1</div>
       <div class="pub-body">
-      <div class="rq"><b>Q:</b> When we learn one reward model from many people's feedback, does the standard approach respect basic principles of collective decision making, and if not, what does?</div>
-      <div class="pub-title">Axioms for AI Alignment from Human Feedback</div>
-      <div class="pub-authors">
-        (α-β)
-        <span class="me">Luise Ge</span>,
-        <a href="https://daniel-halpern.com">Daniel Halpern</a>,
-        <a href="https://evi-micha.github.io">Evi Micha</a>,
-        <a href="https://procaccia.info/">Ariel D. Procaccia</a>,
-        <a href="https://itai-shapira.com">Itai Shapira</a>,
-        <a href="https://vorobeychik.com">Yevgeniy Vorobeychik</a>,
-        <a href="https://junlinwu.com">Junlin Wu</a>
-      </div>
-      <div class="pub-venue">NeurIPS 2024 <span class="award">✦ Spotlight ✦</span></div>
-      <div class="pub-links">
-        [<a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/9328208f88ec69420031647e6ff97727-Paper-Conference.pdf">PDF</a>]
-      </div>
-      </div>
-    </li>
-
-    <li class="pub">
-      <div class="pub-num">W1</div>
-      <div class="pub-body">
-      <div class="rq"><b>Q:</b> When can we learn a person's preferences from pairwise comparisons, either to predict their choices or recover their true utilities, and how much does choosing the questions help?</div>
-      <div class="pub-title">Learning Linear Utility Functions From Pairwise Comparison Queries</div>
-      <div class="pub-authors">
-        <span class="me">Luise Ge</span>,
-        <a href="https://www.cse.wustl.edu/~bjuba/">Brendan Juba</a>,
-        <a href="https://vorobeychik.com">Yevgeniy Vorobeychik</a>
-      </div>
-      <div class="pub-venue">AAMAS 2024 Workshop / ADT 2024 (Abstract)</div>
-      <div class="pub-links">
-        [<a href="https://arxiv.org/pdf/2405.02612">arXiv</a>] [<a href="projects/001_slides.pdf">Slides</a>]
-      </div>
-      </div>
-    </li>
-
-    <li class="pub">
-      <div class="pub-num">T1</div>
-      <div class="pub-body">
-      <div class="rq"><b>Q:</b> Can a market-based method for dividing chores fairly work in practice, and how does it hold up in running time, privacy, and incentives to misreport?</div>
-      <div class="pub-title">Fair Allocation: Implementing and Evaluating an Algorithm for Competitive Allocation of Chores</div>
-      <div class="pub-authors">
-        <span class="me">Luise Ge</span>, supervised by
-        <a href="https://homepages.inf.ed.ac.uk/kousha/">Kousha Etessami</a>
-      </div>
-      <div class="pub-venue">Undergraduate Thesis, University of Edinburgh, 2022 <span class="award">✦ Outstanding Thesis ✦</span></div>
-      <div class="pub-links">
-        [<a href="https://project-archive.inf.ed.ac.uk/ug4/20223059/ug4_proj.pdf">PDF</a>]
-      </div>
+        <div class="rq"><b>Q:</b> When clients with different models learn without a central server, how can each one learn which neighbors to trust and draw on them once it is deployed?</div>
+        <div class="pub-title">Learned Neighbor Trust for Collaborative Deployment in Model-Agnostic Decentralized Learning</div>
+        <div class="pub-authors">
+          <a href="https://mlanier.com">Michael Lanier</a>,
+          <span class="me">Luise Ge</span>,
+          Sastry Kompella,
+          <a href="https://vorobeychik.com">Yevgeniy Vorobeychik</a>
+        </div>
+        <div class="pub-venue">Under review</div>
       </div>
     </li>
 
   </ul>
+  </section>
 
-  <h3>Ongoing Projects</h3>
+  <section class="topic">
+  <h3>Behavioral Evaluation of Agents</h3>
+  <p class="theme-intro">As language models increasingly act as agents, I compare their economic decisions with human behavior, starting with choices under risk.</p>
   <ul class="pubs">
 
     <li class="pub">
-      <div class="pub-num"></div>
       <div class="pub-body">
-        <div class="rq"><b>Q:</b> How can the theory and practice of pluralistic alignment inform each other?</div>
-        <div class="pub-title">Pluralistic Alignment: A Survey Bridging Theory and Practice</div>
-        <div class="pub-authors">with Elinor Pool-Dayan</div>
+      <div class="rq"><b>Q:</b> When LLMs make decisions under risk, do they act like rational agents or like humans, and why do reasoning and conversational models behave so differently?</div>
+      <div class="pub-title">Mind the (DH) Gap! A Contrast in Risky Choices Between Reasoning and Conversational LLMs</div>
+      <div class="pub-authors">
+        <span class="me">Luise Ge</span>,
+        Yongyan Zhang,
+        <a href="https://vorobeychik.com">Yevgeniy Vorobeychik</a>
+      </div>
+      <div class="pub-venue">ACL 2026 <span class="award">Outstanding Paper Award</span></div>
+      <div class="pub-links">
+        [<a href="https://arxiv.org/pdf/2602.15173">arXiv</a>] [<a href="projects/004_slides.pdf">Slides</a>]
+      </div>
       </div>
     </li>
 
   </ul>
+  </section>
+
+  <section class="topic">
+  <h3>Relational Probabilistic Reasoning and Its Integration with Learning</h3>
+  <p class="theme-intro">I study how to reason efficiently, with provable guarantees, about many objects and their relations under uncertainty, and how to learn what that reasoning needs directly from incomplete knowledge and partially observed data, without first building an explicit model.</p>
+  <ul class="pubs">
+
+    <li class="pub">
+      <div class="pub-body">
+      <div class="rq"><b>Q:</b> Instead of learning a full model, can we learn from partially observed data just what a given query needs, and still perform lifted reasoning efficiently?</div>
+      <div class="pub-title">Query-Driven Learning for Lifted Reasoning</div>
+      <div class="pub-authors">
+        (α-β)
+        <span class="me">Luise Ge</span>,
+        <a href="https://www.cse.wustl.edu/~bjuba/">Brendan Juba</a>
+      </div>
+      <div class="pub-venue">IJCLR 2026 <span class="also">(International Joint Conference on Learning &amp; Reasoning)</span></div>
+      <div class="pub-links">
+        [<a href="https://arxiv.org/pdf/2610.34747">arXiv</a>] [<a href="projects/007_slides.pdf">Slides</a>]
+      </div>
+      </div>
+    </li>
+
+    <li class="pub">
+      <div class="pub-body">
+      <div class="rq"><b>Q:</b> Can we efficiently perform lifted inference under uncertainty, reasoning about many objects at once, from incomplete knowledge and partially observed data, without ever building an explicit model?</div>
+      <div class="pub-title">Implicit Learning for Reasoning in First-Order Probabilistic Logic</div>
+      <div class="pub-authors">
+        (α-β)
+        <span class="me">Luise Ge</span>,
+        <a href="https://www.cse.wustl.edu/~bjuba/">Brendan Juba</a>,
+        <a href="https://sites.wustl.edu/krisnilsson/">Kris Nilsson</a>,
+        Alison Shao
+      </div>
+      <div class="pub-venue">UAI 2026</div>
+      <div class="pub-links">
+        [<a href="https://proceedings.mlr.press/v337/ge26a.html">Paper</a>] [<a href="https://arxiv.org/pdf/2602.14890">arXiv</a>]
+      </div>
+      </div>
+    </li>
+
+    <li class="pub">
+      <div class="pub-body">
+      <div class="rq"><b>Q:</b> Can we reason efficiently under uncertainty about objects and their relations, even when we don't know how many objects there are, or there are infinitely many?</div>
+      <div class="pub-title">Polynomial-Time Relational Probabilistic Inference in Open Universes</div>
+      <div class="pub-authors">
+        (α-β)
+        <span class="me">Luise Ge</span>,
+        <a href="https://www.cse.wustl.edu/~bjuba/">Brendan Juba</a>,
+        <a href="https://sites.wustl.edu/krisnilsson/">Kris Nilsson</a>
+      </div>
+      <div class="pub-venue">IJCAI 2025</div>
+      <div class="pub-links">
+        [<a href="https://arxiv.org/pdf/2505.04115">arXiv</a>]
+      </div>
+      </div>
+    </li>
+
+  </ul>
+  </section>
 
   <!-- ================= Misc ================= -->
   <h2>Misc</h2>
