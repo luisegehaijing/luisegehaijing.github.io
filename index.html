@@ -52,6 +52,10 @@
     .with-logo { display: flex; gap: 20px; align-items: center; }
     .with-logo > div { flex: 1; }
     .synchria-logo { height: 138px; display: block; image-rendering: pixelated; }
+    .side-fig { margin: 0; width: 240px; }
+    .side-fig img { width: 100%; height: auto; display: block; }
+    .side-fig figcaption { margin-top: 4px; text-align: right; }
+    .side-fig figcaption, .side-fig figcaption a { font-size: 11px; }
     .abstract { margin: 6px 0 0 16px; padding-left: 10px; border-left: 2px solid var(--rule); font-style: italic; }
     .award { color: var(--highlight); font-weight: 700; font-style: normal; }
 
@@ -390,15 +394,23 @@
         </div>
       </li>
       <li>
-        <strong>Wildlife preservation.</strong>
-        I really enjoy nature and especially watching wildlife, and I always want to do more for wildlife and environmental conservation.
-        One issue I particularly want to raise more awareness of is how highways have disconnected many ecosystems
-        and cause so many roadkills every year, taking a toll on both animals and humans
-        (check out <a href="https://www.youtube.com/watch?v=UM2sDTMrkVE">this video</a>).
-        One project you can consider donating to is <a href="https://y2y.net/">Y2Y</a> (Yellowstone to Yukon Conservation Initiative).
-        Part of its work is giving animals highways of their own: crossings over or under our roads that let them move safely between
-        habitats along the Rocky Mountains, from Yellowstone to Canada's Yukon, which used to be the same ecosystem.
-        Believe it or not, animals do use bridges if you build them one!
+        <div class="with-logo">
+          <div>
+            <strong>Wildlife preservation.</strong>
+            I really enjoy nature and especially watching wildlife, and I always want to do more for wildlife and environmental conservation.
+            One issue I particularly want to raise more awareness of is how highways have disconnected many ecosystems
+            and cause so many roadkills every year, taking a toll on both animals and humans
+            (check out <a href="https://www.youtube.com/watch?v=UM2sDTMrkVE">this video</a>).
+            One project you can consider donating to is <a href="https://y2y.net/">Y2Y</a> (Yellowstone to Yukon Conservation Initiative).
+            Part of its work is giving animals highways of their own: crossings over or under our roads that let them move safely between
+            habitats along the Rocky Mountains, from Yellowstone to Canada's Yukon, which used to be the same ecosystem.
+            Believe it or not, animals do use bridges if you build them one!
+          </div>
+          <figure class="side-fig">
+            <img src="figures/banff_wildlife_crossing.jpg" alt="A wildlife overpass over the Trans-Canada Highway in Banff National Park">
+            <figcaption>Photo: Coolcaesar, via <a href="https://commons.wikimedia.org/wiki/File:Wildlife_Crossing_in_Banff_National_Park.jpg">Wikimedia Commons</a></figcaption>
+          </figure>
+        </div>
       </li>
     </ol>
   </div>
